@@ -1,0 +1,13 @@
+<!-- Placeholder logo - replace with your actual logo -->
+<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0066FF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00C48C;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="40" fill="url(#grad)"/>
+  <path d="M 60 100 L 100 60 L 140 100 L 100 140 Z" fill="white" opacity="0.3"/>
+  <path d="M 70 100 L 100 70 L 130 100 L 100 130 Z" fill="white"/>
+  <text x="100" y="180" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="white" text-anchor="middle">FINANCE</text>
+</svg>
