@@ -1,0 +1,190 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Uncomment for local development
+# local_backend: true
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+# Editorial workflow - drafts and approvals
+publish_mode: editorial_workflow
+
+# Site configuration
+site_url: https://yourdomain.com
+display_url: https://yourdomain.com
+logo_url: https://yourdomain.com/logo.png
+
+collections:
+  - name: "markets"
+    label: "Markets"
+    label_singular: "Market Article"
+    folder: "content/markets"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "mdx"
+    format: "frontmatter"
+    editor:
+      preview: false
+    fields:
+      - { label: "Title", name: "title", widget: "string", required: true, hint: "Discover-safe headline - factual, no clickbait" }
+      - { label: "Description", name: "description", widget: "text", required: true, hint: "160 characters max - market impact focused" }
+      - { label: "Summary (AI Overview)", name: "summary", widget: "text", required: true, hint: "2-3 lines explaining financial impact for Google AI Overviews" }
+      - { label: "Publish Date", name: "date", widget: "datetime", required: true, format: "YYYY-MM-DDTHH:mm:ssZ" }
+      - { label: "Author", name: "author", widget: "string", required: true, default: "Editorial Team" }
+      - { label: "Category", name: "category", widget: "hidden", default: "markets" }
+      - { label: "Tags", name: "tags", widget: "list", required: true, hint: "Add relevant finance tags" }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false, hint: "Show on homepage" }
+      - { label: "Priority (1-10)", name: "priority", widget: "number", default: 5, min: 1, max: 10, hint: "Higher = more important" }
+      - { label: "Breaking News", name: "breaking", widget: "boolean", default: false, hint: "Enable breaking news ticker" }
+      - { label: "Impact Level", name: "impact_level", widget: "select", options: ["low", "medium", "high"], default: "medium", hint: "Market impact assessment" }
+      - { label: "Regulated Content", name: "regulated", widget: "boolean", default: false, hint: "Contains RBI/SEBI content" }
+      - { label: "Disclaimer Required", name: "disclaimer_required", widget: "boolean", default: false, hint: "Force disclaimer even if not regulated" }
+      - { label: "Premium Content", name: "premium", widget: "boolean", default: false, hint: "Gated content for subscribers" }
+      - { label: "Preview Paragraphs", name: "preview_paragraphs", widget: "number", default: 2, min: 1, max: 5, hint: "Number of paragraphs visible in preview" }
+      - { label: "Featured Image", name: "image", widget: "image", required: false, hint: "Min 1200x630 for Discover" }
+      - { label: "Body", name: "body", widget: "markdown", required: true }
+
+  - name: "economy"
+    label: "Economy"
+    label_singular: "Economy Article"
+    folder: "content/economy"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "mdx"
+    format: "frontmatter"
+    editor:
+      preview: false
+    fields:
+      - { label: "Title", name: "title", widget: "string", required: true }
+      - { label: "Description", name: "description", widget: "text", required: true }
+      - { label: "Summary (AI Overview)", name: "summary", widget: "text", required: true }
+      - { label: "Publish Date", name: "date", widget: "datetime", required: true }
+      - { label: "Author", name: "author", widget: "string", required: true }
+      - { label: "Category", name: "category", widget: "hidden", default: "economy" }
+      - { label: "Tags", name: "tags", widget: "list", required: true }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Priority (1-10)", name: "priority", widget: "number", default: 5, min: 1, max: 10 }
+      - { label: "Breaking News", name: "breaking", widget: "boolean", default: false }
+      - { label: "Impact Level", name: "impact_level", widget: "select", options: ["low", "medium", "high"], default: "medium" }
+      - { label: "Regulated Content", name: "regulated", widget: "boolean", default: false }
+      - { label: "Disclaimer Required", name: "disclaimer_required", widget: "boolean", default: false }
+      - { label: "Premium Content", name: "premium", widget: "boolean", default: false }
+      - { label: "Preview Paragraphs", name: "preview_paragraphs", widget: "number", default: 2, min: 1, max: 5 }
+      - { label: "Featured Image", name: "image", widget: "image", required: false }
+      - { label: "Body", name: "body", widget: "markdown", required: true }
+
+  - name: "policy-rbi"
+    label: "RBI / Policy"
+    label_singular: "Policy Article"
+    folder: "content/policy-rbi"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "mdx"
+    format: "frontmatter"
+    editor:
+      preview: false
+    fields:
+      - { label: "Title", name: "title", widget: "string", required: true }
+      - { label: "Description", name: "description", widget: "text", required: true }
+      - { label: "Summary (AI Overview)", name: "summary", widget: "text", required: true }
+      - { label: "Publish Date", name: "date", widget: "datetime", required: true }
+      - { label: "Author", name: "author", widget: "string", required: true }
+      - { label: "Category", name: "category", widget: "hidden", default: "policy-rbi" }
+      - { label: "Tags", name: "tags", widget: "list", required: true }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Priority (1-10)", name: "priority", widget: "number", default: 5, min: 1, max: 10 }
+      - { label: "Breaking News", name: "breaking", widget: "boolean", default: false }
+      - { label: "Impact Level", name: "impact_level", widget: "select", options: ["low", "medium", "high"], default: "high" }
+      - { label: "Regulated Content", name: "regulated", widget: "boolean", default: true }
+      - { label: "Disclaimer Required", name: "disclaimer_required", widget: "boolean", default: true }
+      - { label: "Premium Content", name: "premium", widget: "boolean", default: false }
+      - { label: "Preview Paragraphs", name: "preview_paragraphs", widget: "number", default: 2, min: 1, max: 5 }
+      - { label: "Featured Image", name: "image", widget: "image", required: false }
+      - { label: "Body", name: "body", widget: "markdown", required: true }
+
+  - name: "fintech"
+    label: "Fintech"
+    label_singular: "Fintech Article"
+    folder: "content/fintech"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "mdx"
+    format: "frontmatter"
+    editor:
+      preview: false
+    fields:
+      - { label: "Title", name: "title", widget: "string", required: true }
+      - { label: "Description", name: "description", widget: "text", required: true }
+      - { label: "Summary (AI Overview)", name: "summary", widget: "text", required: true }
+      - { label: "Publish Date", name: "date", widget: "datetime", required: true }
+      - { label: "Author", name: "author", widget: "string", required: true }
+      - { label: "Category", name: "category", widget: "hidden", default: "fintech" }
+      - { label: "Tags", name: "tags", widget: "list", required: true }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Priority (1-10)", name: "priority", widget: "number", default: 5, min: 1, max: 10 }
+      - { label: "Breaking News", name: "breaking", widget: "boolean", default: false }
+      - { label: "Impact Level", name: "impact_level", widget: "select", options: ["low", "medium", "high"], default: "medium" }
+      - { label: "Regulated Content", name: "regulated", widget: "boolean", default: false }
+      - { label: "Disclaimer Required", name: "disclaimer_required", widget: "boolean", default: false }
+      - { label: "Premium Content", name: "premium", widget: "boolean", default: false }
+      - { label: "Preview Paragraphs", name: "preview_paragraphs", widget: "number", default: 2, min: 1, max: 5 }
+      - { label: "Featured Image", name: "image", widget: "image", required: false }
+      - { label: "Body", name: "body", widget: "markdown", required: true }
+
+  - name: "personal-finance"
+    label: "Personal Finance"
+    label_singular: "Personal Finance Article"
+    folder: "content/personal-finance"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "mdx"
+    format: "frontmatter"
+    editor:
+      preview: false
+    fields:
+      - { label: "Title", name: "title", widget: "string", required: true }
+      - { label: "Description", name: "description", widget: "text", required: true }
+      - { label: "Summary (AI Overview)", name: "summary", widget: "text", required: true }
+      - { label: "Publish Date", name: "date", widget: "datetime", required: true }
+      - { label: "Author", name: "author", widget: "string", required: true }
+      - { label: "Category", name: "category", widget: "hidden", default: "personal-finance" }
+      - { label: "Tags", name: "tags", widget: "list", required: true }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Priority (1-10)", name: "priority", widget: "number", default: 5, min: 1, max: 10 }
+      - { label: "Breaking News", name: "breaking", widget: "boolean", default: false }
+      - { label: "Impact Level", name: "impact_level", widget: "select", options: ["low", "medium", "high"], default: "low" }
+      - { label: "Regulated Content", name: "regulated", widget: "boolean", default: false }
+      - { label: "Disclaimer Required", name: "disclaimer_required", widget: "boolean", default: false }
+      - { label: "Premium Content", name: "premium", widget: "boolean", default: false }
+      - { label: "Preview Paragraphs", name: "preview_paragraphs", widget: "number", default: 2, min: 1, max: 5 }
+      - { label: "Featured Image", name: "image", widget: "image", required: false }
+      - { label: "Body", name: "body", widget: "markdown", required: true }
+
+  - name: "payments-saas"
+    label: "Payments & SaaS"
+    label_singular: "Payments/SaaS Article"
+    folder: "content/payments-saas"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    extension: "mdx"
+    format: "frontmatter"
+    editor:
+      preview: false
+    fields:
+      - { label: "Title", name: "title", widget: "string", required: true }
+      - { label: "Description", name: "description", widget: "text", required: true }
+      - { label: "Summary (AI Overview)", name: "summary", widget: "text", required: true }
+      - { label: "Publish Date", name: "date", widget: "datetime", required: true }
+      - { label: "Author", name: "author", widget: "string", required: true }
+      - { label: "Category", name: "category", widget: "hidden", default: "payments-saas" }
+      - { label: "Tags", name: "tags", widget: "list", required: true }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false }
+      - { label: "Priority (1-10)", name: "priority", widget: "number", default: 5, min: 1, max: 10 }
+      - { label: "Breaking News", name: "breaking", widget: "boolean", default: false }
+      - { label: "Impact Level", name: "impact_level", widget: "select", options: ["low", "medium", "high"], default: "medium" }
+      - { label: "Regulated Content", name: "regulated", widget: "boolean", default: false }
+      - { label: "Disclaimer Required", name: "disclaimer_required", widget: "boolean", default: false }
+      - { label: "Premium Content", name: "premium", widget: "boolean", default: false }
+      - { label: "Preview Paragraphs", name: "preview_paragraphs", widget: "number", default: 2, min: 1, max: 5 }
